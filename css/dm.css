@@ -1,0 +1,56 @@
+
+/*
+ *
+ * SECTIONS
+ *
+ */
+
+ body {
+    margin: 0;
+    padding: 0;
+ }
+
+ .container,
+ menu {
+    padding: 0;
+ }
+
+ .decision-maker {
+    min-height: 90vh;
+    margin: 5vh 0 5vh 0 ;
+    border: solid 1px #888;
+    padding: 0;
+ }
+
+ main {
+    margin: 0;
+    padding: 20px;
+ }
+
+ .hidden {
+    display: none;
+ }
+
+ .alignright {
+    float: right;
+ }
+
+
+/*
+ *
+ * MENU
+ *
+ */
+
+.navbar-light .navbar-nav .nav-link.identity {
+    color: rgba(0,0,0,.5) !important;
+}
+
+.navbar .divider {
+    margin: 8px 2px 0px 2px;
+    border: none;
+}
+
+.navbar .nav-item a.disabled {
+    pointer-events: none;
+}
