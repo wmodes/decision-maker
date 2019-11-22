@@ -2,10 +2,28 @@
 <html>
 <head>
     <title>The Amazing Decision-Maker</title>
-    <script src="library/jquery-3.4.1.min.js"></script>
-    <link rel="stylesheet" type="text/css" href="library/bootstrap.min.css">
+    <!-- libraries -->
+    <link href="https://fonts.googleapis.com/css?family=Roboto&display=swap" rel="stylesheet">
+    <!-- get Bootstrap4, jQuery, and popper.js -->
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css" 
+        integrity="sha384-ggOyR0iXCbMQv3Xipma34MD+dH/1fQ784/j6cY/iJTQUOhcWr7x9JvoRxT2MZw1T" 
+        crossorigin="anonymous">
+    <script src="https://code.jquery.com/jquery-3.4.1.min.js"
+        integrity="sha256-CSXorXvZcTkaix6Yvo6HppcZGetbYMGWSFlBw8HfCJo="
+        crossorigin="anonymous"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.7/umd/popper.min.js" 
+        integrity="sha384-UO2eT0CpHqdSJQ6hJty5KVphtPhzWj9WO1clHTMGa3JDZwrnQq4sF86dIHNDz0W1" 
+        crossorigin="anonymous"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/js/bootstrap.min.js" 
+        integrity="sha384-JjSmVgyd0p3pXB1rRibZUAYoIIy6OrQ6VrjIEaFf/nJGzIxFDsf4x0xIM+B07jRM" 
+        crossorigin="anonymous"></script>
+    <!-- Material Design Bootstrap - mostly for their color library -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/mdbootstrap/4.8.11/css/mdb.min.css" 
+        rel="stylesheet">
+    <!-- jQuery form validation -->
+    <script src="library/jquery.validate.js"></script>
+    <!-- my files -->
     <link rel="stylesheet" type="text/css" href="css/dm.css">
-    <script src="library/bootstrap.min.js"></script>
     <script src="js/decision-maker.js" defer></script>
 </head>
 <body>
@@ -13,52 +31,231 @@
         <div class="decision-maker">
             <menu class="main-menu">
                 <!-- Grey with black text -->
-                <nav class="navbar navbar-expand-sm bg-light navbar-light">
-                  <ul class="navbar-nav">
-                    <li class="nav-item">
-                      <a class="nav-link disabled identity" href="#"><strong>Decision-Maker</strong></a>
-                    </li>
-                    <li class="divider">&gt;</li>
-                    <li class="nav-item decision active">
-                      <a class="nav-link disabled" href="#">The Decision</a>
-                    </li>
-                    <li class="divider">&gt;</li>
-                    <li class="nav-item choices">
-                      <a class="nav-link disabled" href="#">The Choices</a>
-                    </li>
-                    <li class="divider">&gt;</li>
-                    <li class="nav-item factors">
-                      <a class="nav-link disabled" href="#">The Factors</a>
-                    </li>
-                    <li class="divider">&gt;</li>
-                    <li class="nav-item results">
-                      <a class="nav-link disabled" href="#">The Results</a>
-                    </li>
-                  </ul>
+                <nav class="navbar navbar-expand-lg navbar-dark mdb-color">
+                    <button class="navbar-toggler" type="button" data-toggle="collapse" 
+                        data-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+                        <span class="navbar-toggler-icon"></span>
+                  </button>
+                  <div class="collapse navbar-collapse" id="navbarSupportedContent">
+                      <ul class="navbar-nav">
+                        <li class="identity">
+                          <a class="nav-link disabled" href="#"><strong>Decision-Maker</strong></a>
+                        </li>
+                        <li class="divider">&gt;</li>
+                        <li class="nav-item decision active">
+                          <a class="nav-link goto-decision">The Decision</a>
+                        </li>
+                        <li class="divider">&gt;</li>
+                        <li class="nav-item choices">
+                          <a class="nav-link goto-choices disabled" href="#">The Choices</a>
+                        </li>
+                        <li class="divider">&gt;</li>
+                        <li class="nav-item factors">
+                          <a class="nav-link goto-factors disabled" href="#">The Factors</a>
+                        </li>
+                        <li class="divider">&gt;</li>
+                        <li class="nav-item ratefactors">
+                          <a class="nav-link goto-ratefactors disabled" href="#">Rate Factors</a>
+                        </li>
+                        <li class="divider">&gt;</li>
+                        <li class="nav-item ratechoices">
+                          <a class="nav-link ratechoices disabled" href="#">Rate Choices</a>
+                        </li>
+                        <li class="divider">&gt;</li>
+                        <li class="nav-item results">
+                          <a class="nav-link disabled" href="#">The Results</a>
+                        </li>
+                      </ul>
+                  </div>
                 </nav>
             </menu>
-            <main class="main-decision screen">
-                <img class="alignright" src="img/decision-maker.gif">
+
+            <main class="main decision screen">
+                <div class="main-image">
+                    <img src="img/decision-maker.gif">
+                </div>
                 <h1>The Amazing Decision Maker</h1>
+                <div class="inputs">
+                    <h3>Your Decision</h3>
+                    <p>Here you will tell what kind of decision you are trying to make, e.g., "What kind of car to buy," "What school to go to," or "What to do this evening."</p>
+                    <div class="form-fields">
+                        <div class="control-group">
+                            <label class="control-label" for="decision">
+                                I am trying to decide...</label>
+                            <div class="controls">
+                                <input type="text" name="decision" id="decision"
+                                    class="input long-text" required>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <p>In the next step, we will look at the choices you are considering.</p>
+                <div class="row button-row">
+                    <div class="col-sm-6"></div>
+                    <div class="col-sm-6">
+                        <button class="btn mdb-color alignright alignright goto-choices">
+                            Next: Consider the Choices
+                        </button>
+                    </div>
+                </div>
             </main>
-            <main class="main-choices screen hidden">
+
+            <!-- CHOICES -->
+
+            <main class="main choices screen hidden">
+                <div class="main-image">
+                    <img src="img/decision-maker.gif">
+                </div>
                 <h1>The Choices</h1>
+                <div class="inputs">
+                    <h3>Your Choices</h3>
+                    <p>In your decision about <strong>%%decision%%</strong>, what are you 
+                    choosing between?</p>
+                    <p class="example">For example: "Mitsubishi Mirage, Chevrolet Cruze, or Toyota Corolla" or "UC Santa Cruz, UC San Diego, UC Berkeley."</p>
+                    <div class="form-fields">
+                        <!-- populated from template -->
+                    </div>
+                    <div class="row button-row-sm">
+                        <button class="btn btn-sm mdb-color alignleft add-choices">
+                            Add More
+                        </button>
+                    </div>
+                </div>
+                <div class="row button-row">
+                    <div class="col-sm-6">
+                        <button class="btn mdb-color lighten-2 alignright goto-decision">
+                            Prev: Make a Decision
+                        </button>
+                    </div>
+                    <div class="col-sm-6">
+                        <button class="btn mdb-color alignright goto-factors">
+                            Next: Consider the Factors
+                        </button>
+                    </div>
+                </div>
             </main>
-            <main class="main-choices-edit screen hidden">
-                <h1>The Choices</h1>
-            </main>
-            <main class="main-factors screen hidden">
+
+            <!-- FACTORS -->
+
+            <main class="main factors screen hidden">
+                <div class="main-image">
+                    <img src="img/decision-maker.gif">
+                </div>
                 <h1>The Factors</h1>
+                <div class="inputs">
+                    <h3>Your Factors</h3>
+                    <p>Here you will tell what influences your decision, e.g., "Expense, fuel economy, safety, and likely logevity" or "Class size, diversity, campus vibe."</p>
+                    <p>Pro tips. You'll get better decisions, if you...
+                        <ul>
+                            <li>Keep the number as small as possible,</li>
+                            <li>Make sure each factor is independent of the others, and</li>
+                            <li>Keep them positive, so that a high score means a factor is more desireable.</li>
+                        </ul>
+                    </p>
+                    <div class="form-fields">
+                        <!-- populated from template -->
+                    </div>
+                    <div class="row button-row-sm">
+                        <button class="btn btn-sm mdb-color alignleft add-factors">
+                            Add More
+                        </button>
+                    </div>
+                </div>
+                <div class="row button-row">
+                    <div class="col-sm-6">
+                        <button class="btn mdb-color lighten-2 alignright goto-choices">
+                            Prev: Consider the Choices
+                        </button>
+                    </div>
+                    <div class="col-sm-6">
+                        <button class="btn mdb-color alignright goto-ratefactors">
+                            Next: Rate the Factors
+                        </button>
+                    </div>
+                </div>
             </main>
-            <main class="main-factors-edit screen hidden">
-                <h1>The Factors</h1>
+
+            <!-- RATE FACTORS -->
+
+            <main class="main ratefactors screen hidden">
+                <div class="main-image">
+                    <img src="img/decision-maker.gif">
+                </div>
+                <h1>Rate The Factors</h1>
+                <div class="inputs">
+                    <h3>Your Factor Ratings</h3>
+                    <p>Here you will tell how important each factor is by giving it a rating.</p>
+                    <div class="form-fields">
+                        <!-- populated from template -->
+                    </div>
+                </div>
+                <div class="row button-row">
+                    <div class="col-sm-6">
+                        <button class="btn mdb-color lighten-2 alignright goto-factors">
+                            Prev: Consider the Factors
+                        </button>
+                    </div>
+                    <div class="col-sm-6">
+                        <button class="btn mdb-color alignright goto-ratechoices">
+                            Next: Rate the Choices
+                        </button>
+                    </div>
+                </div>
             </main>
-            <main class="main-results screen hidden">
+
+            <!-- RATE CHOICES -->
+
+            <main class="main ratechoices screen hidden">
+                <div class="main-image">
+                    <img src="img/decision-maker.gif">
+                </div>
+                <h1>Rate The Choices</h1>
+                <div class="inputs">
+                    <h3>Your Choice Ratings</h3>
+                    <p>Here you will tell how each choice rates considering only the factor.</p>
+                    <div class="form-fields">
+                <div class="row button-row">
+                    <div class="col-sm-6">
+                        <button class="btn mdb-color lighten-2 alignright goto-ratefactors">
+                            Prev: Rate the Factors
+                        </button>
+                    </div>
+                    <div class="col-sm-6">
+                        <button class="btn mdb-color alignright goto-results">
+                            Next: Get the Results
+                        </button>
+                    </div>
+                </div>
+            </main>
+
+            <!-- RESULTS -->
+
+            <main class="main results screen hidden">
+                <div class="main-image">
+                    <img src="img/decision-maker.gif">
+                </div>
                 <h1>The Results</h1>
+                <div class="text-center">
+                    <button class="btn btn-deep-orange goto-fudge">
+                        Fudge the Numbers
+                    </button>
+                </div>
             </main>
-            <main class="main-results-edit screen hidden">
+
+            <!-- FUDGE -->
+
+            <main class="main fudge screen hidden">
+                <div class="main-image">
+                    <img src="img/decision-maker.gif">
+                </div>
                 <h1>The Results</h1>
+                <div class="text-center">
+                    <button class="btn btn-deep-orange goto-results">
+                        Fudge the Numbers
+                    </button>
+                </div>
             </main>
+
         </div>
     </div>
 </body>

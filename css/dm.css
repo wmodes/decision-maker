@@ -10,9 +10,12 @@
     padding: 0;
  }
 
- .container,
- menu {
+ .container {
     padding: 0;
+ }
+
+ menu {
+    padding: 0 20px 0 20px;
  }
 
  .decision-maker {
@@ -31,7 +34,7 @@
     display: none;
  }
 
- .alignright {
+.main-image {
     float: right;
  }
 
@@ -49,8 +52,48 @@
 .navbar .divider {
     margin: 8px 2px 0px 2px;
     border: none;
+    color: white;
 }
 
 .navbar .nav-item a.disabled {
     pointer-events: none;
 }
+
+.navbar .nav-item:not(.active):not(.identity) a.disabled {
+    color: #ccc !important;
+}
+
+.navbar .identity a {
+    color: #eee !important;
+}
+
+
+/*
+ *
+ * BUTTONS
+ *
+ */
+
+ .button-row {
+    margin-top: 20px;
+ }
+
+ button {
+    color:  white !important;
+    text-transform: title;
+ }
+
+/*
+ *
+ * INPUTS
+ *
+ */
+
+label {
+    font-weight: bold;
+}
+
+ .input.long-text {
+    width: 400px;
+    /*resize: both;*/
+ }
