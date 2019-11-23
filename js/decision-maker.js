@@ -5,7 +5,7 @@
 // Date: 19 Nov 2019
 // License: MIT
 
-
+// $(function() {
 
 //
 // CONSTANTS
@@ -67,7 +67,7 @@ class Screens {
         this.templates = {};
         this.setupTemplates();
         this.setupButtonEvents();
-        this.makeActiveScreen("decision");
+        this.gotoScreen("decision");
     }
 
     // SETUP
@@ -121,8 +121,6 @@ class Screens {
         $('.btn.add-factors').click(function() {
             this.addInputField('factors');
         }.bind(this));
-
-
         // two other ways to do this
         // $('.btn.goto-choices').click(this.gotoScreen.bind(this, 'choices'));
         // $('.btn.goto-factors').click({screen: 'factors'}, this.gotoScreen.bind(this));
@@ -141,12 +139,13 @@ class Screens {
         this.makeActiveScreen(screen);
         // add input fields
         this.addInputFieldsOfActive();
-        // populate input fields
-        this.populateInputsOfActive();
         // unlock navbar
         this.unlockNavOfActive();
         // TODO: do text replacements
         this.replaceTextInActive();
+        // populate input fields with slight delay
+        // setTimeout(this.populateInputsOfActive.bind(this), 200);
+        this.populateInputsOfActive();
         // TODO: do nec calculations
     }
 
@@ -160,6 +159,7 @@ class Screens {
         this.updateActiveNav(screen);
         this.activeScreen = screen;
         this.unlockedScreen = screen;
+        this.sizeImage(screen);
     }
 
     // disable all the screens but the selected one
@@ -191,12 +191,7 @@ class Screens {
     //
     replaceTextInActive() {
         console.log("Replacing text on screen", this.activeScreen);
-        // select active screen element
-        var activeEl = $(".main." + this.activeScreen);
-        var modifiedHTML = this.globalReplacePatterns(activeEl.html(), {
-            '%%decision%%': this.decision.decision
-        });
-        activeEl.html(modifiedHTML);
+        $(".madlib.decision").text(this.decision.decision);
     }
 
     // INPUT FIELDS
@@ -301,29 +296,37 @@ class Screens {
     // Add necessary input fields in active screen
     //
     addInputFieldsOfActive() {
-        if (this.activeScreen == "decision") return;
         // select active input field element
         var inputEl = $(".main." + this.activeScreen + " .form-fields");
-        // remove all existing form fields
-        inputEl.html('');
-        if (this.activeScreen == "choices") {
-            for (var i=0; i< Math.max(DEFAULT['choices'], this.decision['choices'].length); i++) {
-                this.addInputField('choices');
+        if (this.activeScreen !== "decision") {
+            // remove all existing form fields
+            inputEl.html('');
+            if (this.activeScreen == "choices") {
+                for (var i=0; i< Math.max(DEFAULT['choices'], this.decision['choices'].length); i++) {
+                    this.addInputField('choices');
+                }
             }
-        }
-        else if (this.activeScreen == "factors") {
-            for (var i=0; i< Math.max(DEFAULT['factors'], this.decision['factors'].length); i++) {
-                this.addInputField('factors');
-            } 
-        }
-        else if (this.activeScreen == "ratefactors") {
-            for (var i=0; i< this.decision['factors'].length; i++) {
-                this.addInputField('ratefactors');
-            } 
-        }
-        else if (this.activeScreen == "ratechoices") {
+            else if (this.activeScreen == "factors") {
+                for (var i=0; i< Math.max(DEFAULT['factors'], this.decision['factors'].length); i++) {
+                    this.addInputField('factors');
+                } 
+            }
+            else if (this.activeScreen == "ratefactors") {
+                for (var i=0; i< this.decision['factors'].length; i++) {
+                    this.addInputField('ratefactors');
+                } 
+            }
+            else if (this.activeScreen == "ratechoices") {
 
+            }   
         }
+        console.log("Activating infobuttons");
+        // disable all but first info box
+        inputEl.find(".btn.info:not(:first)").css('display', 'none');
+        // activate them 
+        inputEl.find(".btn.info:first").popover({
+          trigger: 'focus'
+        });
     }
 
     // Append a new input field in .form-fields element of given screen
@@ -404,6 +407,19 @@ class Screens {
         });           
     }
 
+    activateInfoButtonOnActive() {
+        $(".main." + this.activeScreen + ".info").popover('toggleEnabled');
+    }
+
+    sizeImage(screen) {
+        if (screen == "decision" || screen == "results") {
+            $(".main-image").removeClass("smaller");
+        }
+        else {
+            $(".main-image").addClass("smaller");
+        }
+    }
+
 }
 
 //=========================================================
@@ -430,3 +446,5 @@ class DecisionMaker {
 }
 
 var dm = new DecisionMaker();
+
+// }) // end of ready

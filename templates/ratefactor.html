@@ -1,9 +1,18 @@
 <div class="control-group">
-    <label class="control-label" for="factor-%%num%%">
-        Factor %%pub-num%%:</label>
-    <div class="controls">
-        <span class="filltext">%%factor%%</span>
-        <input type="text" name="factor-%%num%%" id="factor-%%num%%"
-            class="input long-text" required>
+    <div class="row">
+        <div class="col-sm-6">
+            <label class="control-label" for="factor-%%num%%">
+            Factor %%pub-num%%:</label>
+        </div>
+    </div>
+    <div class="controls row">
+        <div class="col-sm-6">
+            <span class="madlib">%%factor%%</span>
+        </div>
+        <div class="col-sm-6">
+            <input type="number" name="ratefactor-%%num%%" id="ratefactor-%%num%%"
+                class="input short-number" required min=0 max=10>
+            <button type="button" class="info btn mdb-color" data-container="body" data-toggle="popover" data-placement="right" data-content='Enter a number for each factor. For example: "EXPENSE - 10, FUEL ECONOMY - 8, SAFETY - 9, and LOGEVITY - 6"'><i class="fa fa-info"></i></button>
+        </div>
     </div>
 </div>

@@ -20,8 +20,12 @@
     <!-- Material Design Bootstrap - mostly for their color library -->
     <link href="https://cdnjs.cloudflare.com/ajax/libs/mdbootstrap/4.8.11/css/mdb.min.css" 
         rel="stylesheet">
+    <!-- <link rel="stylesheet" type="text/css" href="library/mdb.min.css"> -->
     <!-- jQuery form validation -->
     <script src="library/jquery.validate.js"></script>
+    <!-- Font Awesome Library -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css"
+        rel="stylesheet" >
     <!-- my files -->
     <link rel="stylesheet" type="text/css" href="css/dm.css">
     <script src="js/decision-maker.js" defer></script>
@@ -70,14 +74,15 @@
                 </nav>
             </menu>
 
-            <main class="main decision screen">
-                <div class="main-image">
+            <div class="main-image">
                     <img src="img/decision-maker.gif">
-                </div>
+            </div>
+
+            <main class="main decision screen">
                 <h1>The Amazing Decision Maker</h1>
                 <div class="inputs">
                     <h3>Your Decision</h3>
-                    <p>Here you will tell what kind of decision you are trying to make, e.g., "What kind of car to buy," "What school to go to," or "What to do this evening."</p>
+                    <p>What kind of decision you are trying to make?</p>
                     <div class="form-fields">
                         <div class="control-group">
                             <label class="control-label" for="decision">
@@ -85,11 +90,14 @@
                             <div class="controls">
                                 <input type="text" name="decision" id="decision"
                                     class="input long-text" required>
+                                <button type="button" class="info btn mdb-color" data-container="body" data-toggle="popover" data-placement="right" data-content='Enter the decision you have to make. Examples: "WHAT KIND OF CAR TO BUY", "WHAT SCHOOL TO GO TO", "WHETHER TO BREAK UP WITH BOB"'><i class="fa fa-info"></i></button>
                             </div>
                         </div>
                     </div>
                 </div>
-                <p>In the next step, we will look at the choices you are considering.</p>
+                <div class="next-step">
+                    <p>In the next step, we will look at the choices you are considering.</p>
+                </div>
                 <div class="row button-row">
                     <div class="col-sm-6"></div>
                     <div class="col-sm-6">
@@ -103,15 +111,11 @@
             <!-- CHOICES -->
 
             <main class="main choices screen hidden">
-                <div class="main-image">
-                    <img src="img/decision-maker.gif">
-                </div>
                 <h1>The Choices</h1>
                 <div class="inputs">
                     <h3>Your Choices</h3>
-                    <p>In your decision about <strong>%%decision%%</strong>, what are you 
-                    choosing between?</p>
-                    <p class="example">For example: "Mitsubishi Mirage, Chevrolet Cruze, or Toyota Corolla" or "UC Santa Cruz, UC San Diego, UC Berkeley."</p>
+                    <p>In your decision about <span class="madlib decision"></span>, 
+                    what are you choosing between?</p>
                     <div class="form-fields">
                         <!-- populated from template -->
                     </div>
@@ -120,6 +124,9 @@
                             Add More
                         </button>
                     </div>
+                </div>
+                <div class="next-step">
+                    <p>In the next step, we will look at the factors that influence your decision.</p>
                 </div>
                 <div class="row button-row">
                     <div class="col-sm-6">
@@ -138,16 +145,14 @@
             <!-- FACTORS -->
 
             <main class="main factors screen hidden">
-                <div class="main-image">
-                    <img src="img/decision-maker.gif">
-                </div>
                 <h1>The Factors</h1>
                 <div class="inputs">
                     <h3>Your Factors</h3>
-                    <p>Here you will tell what influences your decision, e.g., "Expense, fuel economy, safety, and likely logevity" or "Class size, diversity, campus vibe."</p>
+                    <p>Considering your decision about <span class="madlib decision"></span>, 
+                    what factors influence your decision?</p>
                     <p>Pro tips. You'll get better decisions, if you...
                         <ul>
-                            <li>Keep the number as small as possible,</li>
+                            <li>Keep the number of factors as small as possible,</li>
                             <li>Make sure each factor is independent of the others, and</li>
                             <li>Keep them positive, so that a high score means a factor is more desireable.</li>
                         </ul>
@@ -160,6 +165,9 @@
                             Add More
                         </button>
                     </div>
+                </div>
+                <div class="next-step">
+                    <p>In the next step, we will rate how important each of these factors is relative to the others.</p>
                 </div>
                 <div class="row button-row">
                     <div class="col-sm-6">
@@ -178,13 +186,11 @@
             <!-- RATE FACTORS -->
 
             <main class="main ratefactors screen hidden">
-                <div class="main-image">
-                    <img src="img/decision-maker.gif">
-                </div>
                 <h1>Rate The Factors</h1>
                 <div class="inputs">
                     <h3>Your Factor Ratings</h3>
                     <p>Here you will tell how important each factor is by giving it a rating.</p>
+                    <p>Considering just the factors that influence your decision about <span class="madlib decision"></span>, how important are each of those factors?</p>
                     <div class="form-fields">
                         <!-- populated from template -->
                     </div>
@@ -206,9 +212,6 @@
             <!-- RATE CHOICES -->
 
             <main class="main ratechoices screen hidden">
-                <div class="main-image">
-                    <img src="img/decision-maker.gif">
-                </div>
                 <h1>Rate The Choices</h1>
                 <div class="inputs">
                     <h3>Your Choice Ratings</h3>
@@ -231,9 +234,6 @@
             <!-- RESULTS -->
 
             <main class="main results screen hidden">
-                <div class="main-image">
-                    <img src="img/decision-maker.gif">
-                </div>
                 <h1>The Results</h1>
                 <div class="text-center">
                     <button class="btn btn-deep-orange goto-fudge">
@@ -245,9 +245,6 @@
             <!-- FUDGE -->
 
             <main class="main fudge screen hidden">
-                <div class="main-image">
-                    <img src="img/decision-maker.gif">
-                </div>
                 <h1>The Results</h1>
                 <div class="text-center">
                     <button class="btn btn-deep-orange goto-results">

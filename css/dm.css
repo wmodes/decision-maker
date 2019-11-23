@@ -38,6 +38,45 @@
     float: right;
  }
 
+p.example {
+    color: #999;
+}
+
+.next-step {
+    margin-top: 1em;
+}
+
+.madlib {
+    font-weight: bolder;
+    text-transform: uppercase;
+    font-size: 0.9em;
+}
+
+.infobox {
+    width: 200px;
+    font-size: 0.8rem;
+    position: absolute;
+    z-index: 100;
+    padding: 10px;
+    background: white;
+    border: solid 0.5px #ddd;
+    float: right;
+}
+
+.main-image img {
+    max-width: 100%;
+    width: 100%;
+}
+
+.main-image {
+    width: 285px;
+    transition: all 0.3s ease-in-out;
+}
+
+.main-image.smaller {
+    /* I could make this smaller, but won't for now */
+    width: 200px;
+}
 
 /*
  *
@@ -83,6 +122,13 @@
     text-transform: title;
  }
 
+ button.info {
+    width: 20px;
+    height: 20px;
+    padding: 0;
+    border-radius: .25rem;
+}
+
 /*
  *
  * INPUTS
@@ -96,4 +142,13 @@ label {
  .input.long-text {
     width: 400px;
     /*resize: both;*/
+ }
+
+ .input.short-number {
+    width: 4em;
+ }
+
+ .main.ratefactors .row,
+ .main.ratechoices .row {
+    width: 100%;
  }
