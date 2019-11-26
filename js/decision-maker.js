@@ -11,18 +11,22 @@
 // CONSTANTS
 //
 
-const DEFAULT = {};
-    DEFAULT.choices = 3;
-    DEFAULT.factors = 3;
-const CHOICE_TEMPLATE = "templates/choice.html";
-const FACTOR_TEMPLATE = "templates/factor.html";
-const RATEFACTOR_TEMPLATE = "templates/ratefactor.html";
+const DEFAULT = {
+    choices: 3,
+    factors: 3
+};
+const TEMPLATES = {
+    choices: "templates/choice.html",
+    factors: "templates/factor.html",
+    ratefactors: "templates/ratefactor.html",
+    ratechoices: "templates/ratechoice.html",
+    ratechoicespre: "templates/ratechoice-pre.html",
+    results: "templates/result.html",
+    resultspre: "templates/result-pre.html"
+}
 
 // Setup
     // Setup menu
-
-
-
 // The choices
     // Get choices from user (decision)
     // Set up choices (choice)
@@ -58,12 +62,13 @@ const RATEFACTOR_TEMPLATE = "templates/ratefactor.html";
 //  (which, honestly, is a lot of the program)
 //
 class Screens {
-    constructor(decision) {
+    constructor(dm) {
         this.screenList = ["decision", "choices", "choices-edit", 
             "factors", "factors-edit", "rate", "results", "fudge"];
         this.activeScreen = "decision";
         this.unlockedScreen = "";
-        this.decision = decision;   // store decision object
+        this.dm = dm;
+        this.data = dm.data;   // store decision object
         this.templates = {};
         this.setupTemplates();
         this.setupButtonEvents();
@@ -76,9 +81,9 @@ class Screens {
     // setup all the external template files 
     //
     setupTemplates() {
-        this.getTemplate(CHOICE_TEMPLATE, "choices");
-        this.getTemplate(FACTOR_TEMPLATE, "factors");
-        this.getTemplate(RATEFACTOR_TEMPLATE, "ratefactors");
+        for (const [key, value] of Object.entries(TEMPLATES)) {
+          this.getTemplate(value, key);
+        }
     }
 
     // get external template file
@@ -137,16 +142,19 @@ class Screens {
         this.recordInputsFromActiveScreen();
         // make next screen active
         this.makeActiveScreen(screen);
+        // do nec calculations
+        if (screen == "results") {
+            this.dm.calculateResults()
+        }
         // add input fields
         this.addInputFieldsOfActive();
         // unlock navbar
         this.unlockNavOfActive();
-        // TODO: do text replacements
+        // do text replacements
         this.replaceTextInActive();
         // populate input fields with slight delay
         // setTimeout(this.populateInputsOfActive.bind(this), 200);
         this.populateInputsOfActive();
-        // TODO: do nec calculations
     }
 
     // show screen
@@ -191,7 +199,7 @@ class Screens {
     //
     replaceTextInActive() {
         console.log("Replacing text on screen", this.activeScreen);
-        $(".madlib.decision").text(this.decision.decision);
+        $(".madlib.decision").text(this.data.decision);
     }
 
     // INPUT FIELDS
@@ -202,65 +210,109 @@ class Screens {
     recordInputsFromActiveScreen() {
         console.log("process active screen (which is " + this.activeScreen + ")");
         // TODO: validation checks
-        // get input from the fields on this screen
-        var fields = this.getInputsFromActive();
-        //
-        // store data
-        //
-        //  store decision if it is in the field data
-        if ('decision' in fields) {
-            console.log("We found field 'decision' and are storing it");
-            this.decision.decision = fields.decision;
-        }
-        //
-        // Regarding recording arrays of things, choices and factors...
-        // On one hand, we want to record any values excluding blanks between them,
-        // but on the other hand, we want to zero out values that have been removed
-        //
-        //  store choices if they are in the field data=
-        var fieldCount = 0;
-        var fieldFound = false;
-        for (var i=0; i<10; i++) {
-            var fieldName = 'choice-' + i;
-            // if this field matches and we have a field value, we record it
-            if (fieldName in fields && fields[fieldName]) {
-                fieldFound = true;
-                this.decision.choices[fieldCount] = ({
-                    text: fields[fieldName]
-                });
-                console.log("We found field 'choice' and are storing it");
-                fieldCount++;
+        // snatch all the input from any fields we find on this screen, return an obj
+        var fieldsObj = this.getInputsFromActive();
+        // // set flags to tell if we already have recorded data
+        // var haveFactorData = this.data.factors.length;
+        // var haveChoiceData = this.data.choices.length;
+        // set flags to tell if we modified data
+        var factorFlag = false;
+        var choiceFlag = false;
+        // iterate through the input fields we received (including blanks)
+        for (var fieldName of Object.keys(fieldsObj)) {
+            // if the field is decision (blank won't pass validation)
+            if (fieldName == "decision") {
+                // store it 
+                this.data.decision = fieldsObj.decision;
+            }
+            // if the field is ratefactors (blank won't pass validation)
+            else if (fieldName.startsWith('ratefactor')) {
+                // get factor index from field format like ratefactor-5
+                var fIndex = parseInt(fieldName.split('-')[1]);
+                // store it in object using index
+                this.data.factors[fIndex].weight = parseInt(fieldsObj[fieldName]);
+            }
+            // if the field is ratechoice (blank won't pass validation)
+            else if (fieldName.startsWith('ratechoice')) {
+                // get factor-index and choice-index from field format like ratechoice-5-3
+                var cIndex = parseInt(fieldName.split('-')[1]);
+                var fIndex = parseInt(fieldName.split('-')[2]);
+                // store it in object using index
+                this.data.choices[cIndex].weights[fIndex] = parseInt(fieldsObj[fieldName]);
+            }
+            // if the field is factor
+            else if (fieldName.startsWith('factor')) {
+                // get factor-index from field format like factor-5
+                var cIndex = parseInt(fieldName.split('-')[1]);
+                // if a recorded value exists
+                if (typeof this.data.factors[cIndex] !== 'undefined') {
+                    // update the values (blanks or non-blanks)
+                    this.data.factors[cIndex].text = fieldsObj[fieldName];
+                }
+                // if no recorded value exists for this index
+                else {
+                    // we create new storage objects in the array (blanks or non-blanks)
+                    this.data.factors.push({
+                        text: fieldsObj[fieldName],
+                        weight: 0
+                    });
+                }
+                factorFlag = true;
+            }
+            // if the field is choice
+            else if (fieldName.startsWith('choice')) {
+                // console.log("data 251:", this.data);
+                // get choice-index from field format like choice-5
+                var cIndex = parseInt(fieldName.split('-')[1]);
+                // if a recorded value exists
+                if (typeof this.data.choices[cIndex] !== 'undefined') {
+                    // update the values (blanks or non-blanks)
+                    this.data.choices[cIndex].text = fieldsObj[fieldName];
+                }
+                // if no recorded value exists for this index
+                else {
+                    // we create new storage objects in the array (blanks or non-blanks)
+                    this.data.choices.push({
+                        text: fieldsObj[fieldName],
+                        weights: []
+                    });
+                }
+                choiceFlag = true;
             }
         }
-        if (fieldFound) {
-            // any other values in the record should be removed
-            this.decision.choices.splice(fieldCount, this.decision.choices.length - fieldCount);
-        }
-        //  store factors if they are in the field data
-        var fieldCount = 0;
-        var fieldFound = false;
-        for (var i=0; i<10; i++) {
-            var fieldName = 'factor-' + i;
-            // if this field matches and we have a field value, we record it
-            if (fieldName in fields && fields[fieldName]) {
-                fieldFound = true;
-                this.decision.factors[fieldCount] = ({
-                    text: fields[fieldName]
-                });
-                console.log("We found field 'factor' and are storing it");
-                fieldCount++;
+        // console.log("factorFlag", factorFlag);
+        // console.log("choiceFlag", choiceFlag);
+        // if we changed factors
+        if (factorFlag) {
+            // iterate through the stored values (from back to front)
+            for (fIndex=this.data.factors.length-1; fIndex>=0; fIndex--) {
+                // delete any blank elements from array
+                if (this.data.factors[fIndex].text === "") {
+                    this.data.factors.splice(fIndex, 1);
+                    // we also have to remove matching rating in choices.weights
+                    for (cIndex=this.data.choices.length-1; cIndex>=0; cIndex--) {
+                        this.data.choices[cIndex].weights.splice(fIndex, 1);
+                    }
+                }      
             }
         }
-        if (fieldFound) {
-            // any other values in the record should be removed
-            this.decision.factors.splice(fieldCount, this.decision.factors.length - fieldCount);
+        // if we changed choices
+        if (choiceFlag) {
+            // iterate through the stored values (from back to front)
+            for (cIndex=this.data.choices.length-1; cIndex>=0; cIndex--) {
+                // delete any blank elements from array
+                if (this.data.choices[cIndex].text === "") {
+                    this.data.choices.splice(cIndex, 1);
+                }
+                // this doesn't effect choices
+            }
         }
     }
 
-    // Get input values from active screen and return object
+    // Get input values from active screen (including blanks) and return object
     //
     getInputsFromActive() {
-        var fields = {};
+        var fieldsObj = {};
         // select active screen element
         var activeEl = $(".main." + this.activeScreen + " .inputs");
         // find all inputs on active screen element
@@ -271,10 +323,10 @@ class Screens {
             // exclude buttons, making it either an input, textarea, or select field
             if (inputType !== "BUTTON" && inputType !== "SUBMIT") {
                 // add value to object
-                fields[element.name] = this.sanitize($(element).val());
+                fieldsObj[element.name] = this.sanitize($(element).val());
             }
         });
-        return fields;
+        return fieldsObj;
     }
 
     // Sanitize user input to prevent XSS
@@ -302,52 +354,120 @@ class Screens {
             // remove all existing form fields
             inputEl.html('');
             if (this.activeScreen == "choices") {
-                for (var i=0; i< Math.max(DEFAULT['choices'], this.decision['choices'].length); i++) {
+                for (var i=0; i< Math.max(DEFAULT.choices, this.data.choices.length); i++) {
                     this.addInputField('choices');
                 }
             }
             else if (this.activeScreen == "factors") {
-                for (var i=0; i< Math.max(DEFAULT['factors'], this.decision['factors'].length); i++) {
+                for (var i=0; i< Math.max(DEFAULT.factors, this.data.factors.length); i++) {
                     this.addInputField('factors');
                 } 
             }
             else if (this.activeScreen == "ratefactors") {
-                for (var i=0; i< this.decision['factors'].length; i++) {
+                for (var i=0; i< this.data.factors.length; i++) {
                     this.addInputField('ratefactors');
                 } 
             }
             else if (this.activeScreen == "ratechoices") {
-
-            }   
+                for (var fIndex=0; fIndex< this.data.factors.length; fIndex++) {
+                    // Add factor header "Considering ONLY %%factor%%, rate the following"
+                    this.addInputHeader('ratechoices', 'ratechoicespre', fIndex);
+                    for (var cIndex=0; cIndex< this.data.choices.length; cIndex++) {
+                        this.addInputField('ratechoices', cIndex, fIndex);
+                    }
+                    // TODO: Add factor footer
+                } 
+            }  
+            else if (this.activeScreen == "results") {
+                // copy choices array
+                var sortedArray = this.data.choices.slice();
+                // sort choices DESC by result
+                sortedArray.sort((a, b) => (a.result < b.result) ? 1 : -1);
+                // console.log("sortedArray", sortedArray);
+                // add array to data
+                this.data.resultsSorted = sortedArray;
+                // Add results header "Choice | Score | Rank"
+                this.addInputHeader('results', 'resultspre');
+                // display results
+                for (var cIndex=0; cIndex< this.data.resultsSorted.length; cIndex++) {
+                    this.addInputField('results', cIndex);
+                }
+            } 
+            console.log("Activating infobuttons");
+            // disable all but first info box
+            inputEl.find(".btn.info:first()").removeClass("hidden");
         }
-        console.log("Activating infobuttons");
-        // disable all but first info box
-        inputEl.find(".btn.info:not(:first)").css('display', 'none');
-        // activate them 
-        inputEl.find(".btn.info:first").popover({
-          trigger: 'focus'
+        // activate buttons for everyone
+        inputEl.find(".btn.info").popover({
+                trigger: 'focus'
         });
     }
 
     // Append a new input field in .form-fields element of given screen
     //
-    addInputField(screen) {
+    addInputField(screen, count1, count2) {
+        console.log("Count1:", count1, "Count2:", count2);
         // select active input field element
         var inputEl = $(".main." + screen + " .form-fields");
-        var count = inputEl.find(".control-group").length;
-        if (count < 10) {
-            var newEl = this.globalReplacePatterns(this.templates[screen], {
-                '%%num%%': count,
-                '%%pub-num%%': count + 1
+        // if we aren't passed count1, we count the elements  
+        if (typeof(count1) == "undefined") {
+            var count1 = inputEl.find(".control-group").length;
+        }
+        if (count1 < 10) {
+            var newHTML = this.globalReplacePatterns(this.templates[screen], {
+                '%%pub-num%%': count1 + 1,
+                '%%num%%': count1
             });
             if (screen == "ratefactors") {
-                newEl = this.globalReplacePatterns(newEl, {
-                    '%%factor%%': this.decision["factors"][count].text
+                newHTML = this.globalReplacePatterns(newHTML, {
+                    '%%factor%%': this.data.factors[count1].text
                 });
             }
-            // console.log("generated element:" + newEl);
-            inputEl.append(newEl);
+            if (screen == "ratechoices") {
+                newHTML = this.globalReplacePatterns(newHTML, {
+                    '%%cnum%%': count1,
+                    '%%fnum%%': count2,
+                    '%%choice%%': this.data.choices[count1].text
+                });
+            }
+            if (screen == "results") {
+                newHTML = this.globalReplacePatterns(newHTML, {
+                    '%%choice%%': this.data.resultsSorted[count1].text,
+                    '%%percent%%': Math.round(this.data.resultsSorted[count1].percent).toString(),
+                    '%%rank%%': (count1 + 1).toString()
+                });
+                console.log("record:", this.data.resultsSorted[count1]);
+            }
+            // console.log("generated element:" + newHTML);
+            var newEl = inputEl.append(newHTML);
+            // disable all but first info box
+            if (count1 == 0) {
+                console.log("Activating infobuttons");
+                newEl.find(".btn.info").removeClass("hidden");
+                newEl.find(".btn.info").popover({
+                  trigger: 'focus'
+                });
+            }
         }
+    }
+
+    addInputHeader(screen, template, count1) {
+        // select active input field element
+        var inputEl = $(".main." + screen + " .form-fields");
+        if (template == "ratechoicespre") {
+            var newEl = this.globalReplacePatterns(this.templates[template], {
+                '%%factor%%': this.data.factors[count1].text
+            });
+        } 
+        else if (template == "resultspre") {
+            var newEl = this.globalReplacePatterns(this.templates[template], {
+                '%%top-choice%%': this.data.resultsSorted[0].text,
+                '%%margin%%': Math.round(this.data.resultsSorted[0].percent - 
+                    this.data.resultsSorted[1].percent)
+            });
+        }
+        // console.log("generated element:" + newEl);
+        inputEl.append(newEl);
     }
 
     // Replace given strings in given template globally
@@ -364,9 +484,10 @@ class Screens {
     // populate the values for all the input fields on active screen
     //
     populateInputsOfActive() {
-        console.log("Populating input fields of screen " + this.activeScreen);
+        var screen = this.activeScreen;
+        console.log("Populating input fields of screen " + screen);
         // select active screen element
-        var activeEl = $(".main." + this.activeScreen + " .inputs");
+        var activeEl = $(".main." + screen + " .inputs");
         // find all inputs on active screen element
         var inputsEl = activeEl.find("input, textarea, select");
         // itereate through the inputs
@@ -375,31 +496,55 @@ class Screens {
             // exclude buttons, making it either an input, textarea, or select field
             if (inputType !== "BUTTON" && inputType !== "SUBMIT") {
                 if (element.name == "decision") {
-                    $(element).val(this.decision.decision);
+                    $(element).val(this.data.decision);
                 }
                 // choices: look for matching values and populate input fields
-                for (var i=0; i<10; i++) {
-                    var field = "choice-" + i;
-                    // if this field matches, 
-                    if (element.name == field) {
+                if (screen == "choices" || screen == "fudge") {
+                    if (element.name.split('-')[0] == "choice") {
+                        // get index from fieldname
+                        var cIndex = element.name.split('-')[1];
                         // first we blank the field (cuz we might be reordering)
                         $(element).val("");
-                        // if we have a recorded value, we fill it
-                        if (this.decision.choices[i]) {
-                            $(element).val(this.decision.choices[i].text);
+                        if (this.data.choices[cIndex]) {
+                            $(element).val(this.data.choices[cIndex].text);
                         }
                     }
                 }
                 // factors: look for matching values and populate input fields
-                for (var i=0; i<10; i++) {
-                    var field = "factors-" + i;
-                    // if this field matches, 
-                    if (element.name == field) {
+                if (screen == "factors" || screen == "fudge") {
+                    if (element.name.split('-')[0] == "factor") {
+                        // get index from fieldname
+                        var fIndex = element.name.split('-')[1];
                         // first we blank the field (cuz we might be reordering)
                         $(element).val("");
-                        // if we have a recorded value, we fill it
-                        if (this.decision.factors[i]) {
-                            $(element).val(this.decision.factors[i].text);
+                        if (this.data.factors[fIndex]) {
+                            $(element).val(this.data.factors[fIndex].text);
+                        }
+                    }
+                }
+                // ratefactors: look for matching values and populate input fields
+                if (screen == "ratefactors" || screen == "fudge") {
+                    if (element.name.split('-')[0] == "ratefactor") {
+                        // get index from fieldname
+                        var fIndex = element.name.split('-')[1];
+                        // first we blank the field (cuz we might be reordering)
+                        $(element).val("");
+                        if (this.data.factors[fIndex].weight) {
+                            $(element).val(this.data.factors[fIndex].weight);
+                        }
+                    }
+                }
+                // ratechoices: look for matching values and populate input fields
+                if (screen == "ratechoices" || screen == "fudge") {
+                    var fieldBreakDown = element.name.split('-');
+                    if (fieldBreakDown[0] == "ratechoice") {
+                        // get index from fieldname
+                        var cIndex = fieldBreakDown[1];
+                        var fIndex = fieldBreakDown[2];
+                        // first we blank the field (cuz we might be reordering)
+                        $(element).val("");
+                        if (this.data.choices[cIndex].weights[fIndex]) {
+                            $(element).val(this.data.choices[cIndex].weights[fIndex]);
                         }
                     }
                 }
@@ -433,15 +578,46 @@ class Screens {
     // Get type of decision from user (decision)
 class DecisionMaker {
     constructor() {
-        // create decision, a string
-        this.decision = '';
-        // create choices, an array of choice objects: {choice: "text", weight: num}
-        this.choices = [];
-        // create factors, an array of factor objects: {factor: "text", weight: num}
-        this.factors = [];
+        // create data object
+        this.data = {
+            // create decision, a string
+            decision: '',
+            // create factors, an array of factor objects
+            //      Format: {text: "factor", weight: num}
+            factors: [],
+            // create choices, an array of choice objects
+            //      Format: {text: "choice", weight: [num, num], result: num, percent: num}
+            choices: [],
+            // create a place to copy results and sort them
+            resultsSorted: []
+            
+        };
         // instantiate a new Screens class, 
         //  passing a ref to this decision obj so it can be accesssed
         this.screens = new Screens(this);
+    }
+
+    calculateResults() {
+        for (var cIndex=0; cIndex<this.data.choices.length; cIndex++) {
+            // given a set {x1, x2, ... xn} with weights {w1, w2, ... wn}
+            // result = (x1*w1 + x2*w2 + ... + xn*wn) / (w1 + w2 + ... + wn)
+            var sumOfProducts = 0;
+            var sumOfFactorWeights = 0;
+            for (var fIndex=0; fIndex<this.data.factors.length; fIndex++) {               
+                sumOfProducts += this.data.choices[cIndex].weights[fIndex] * 
+                        this.data.factors[fIndex].weight;
+                sumOfFactorWeights += this.data.factors[fIndex].weight;
+            }
+            this.data.choices[cIndex].result = sumOfProducts / sumOfFactorWeights;
+        }
+        // get max weight so we can normalize values
+        var maxWeight = Math.max.apply(Math, this.data.choices.map(function(o) { return o.result; }));
+        // normalize values as percent
+        for (var cIndex=0; cIndex<this.data.choices.length; cIndex++) {
+            this.data.choices[cIndex].percent = this.data.choices[cIndex].result / maxWeight * 100;
+        }
+        // use this presenting, but not in place
+        // this.data.choices.sort((a, b) => (a.result > b.result) ? -1 : 1);
     }
 }
 

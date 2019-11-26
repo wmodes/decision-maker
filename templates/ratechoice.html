@@ -1,0 +1,18 @@
+<div class="control-group">
+    <div class="controls row">
+        <div class="col-sm-1">
+        </div>
+        <div class="col-sm-8">
+            <label class="control-label" for="choice-%%cnum%%-%%fnum%%">
+            Choice %%pub-num%%:</label> 
+            <span class="madlib">%%choice%%</span>
+        </div>
+        <div class="col-sm-3">
+            <input type="number" 
+                name="ratechoice-%%cnum%%-%%fnum%%" 
+                id="ratechoice-%%cnum%%-%%fnum%%"
+                class="input short-number" required min=1 max=10>
+            <button type="button" class="info btn mdb-color hidden" data-container="body" data-toggle="popover" data-placement="right" data-content='Enter a number for each choice. For example: "Considering just EXPENSE, your choices might rate MIRAGE - 8, CHEVY CRUZE - 7, or COROLLA-10'><i class="fa fa-info"></i></button>
+        </div>
+    </div>
+</div>

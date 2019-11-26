@@ -75,7 +75,30 @@ p.example {
 
 .main-image.smaller {
     /* I could make this smaller, but won't for now */
-    width: 200px;
+    /*width: 200px;*/
+    width: 255px;
+}
+
+.alignright {
+    float: right;
+}
+
+.alignleft {
+    flaot: left;
+}
+
+.doc {
+    width: 100%;
+}
+
+.doc li span {
+    font-weight: bold;
+    text-transform: uppercase;
+}
+
+.doc.results {
+    /*font-weight: bold;*/
+    font-size: 1.3em;
 }
 
 /*
@@ -135,8 +158,15 @@ p.example {
  *
  */
 
-label {
-    font-weight: bold;
+ .form-fields {
+    display: flex;
+    flex-direction: column;
+}
+
+ label {
+    color: #888;
+    font-weight: normal;
+    margin-top: 10px;
 }
 
  .input.long-text {
@@ -148,7 +178,11 @@ label {
     width: 4em;
  }
 
- .main.ratefactors .row,
+ /*.main.ratefactors .row,
  .main.ratechoices .row {
     width: 100%;
+ }*/
+
+ .row {
+    margin-left: 0;
  }

@@ -63,11 +63,11 @@
                         </li>
                         <li class="divider">&gt;</li>
                         <li class="nav-item ratechoices">
-                          <a class="nav-link ratechoices disabled" href="#">Rate Choices</a>
+                          <a class="nav-link goto-ratechoices disabled" href="#">Rate Choices</a>
                         </li>
                         <li class="divider">&gt;</li>
                         <li class="nav-item results">
-                          <a class="nav-link disabled" href="#">The Results</a>
+                          <a class="nav-link goto-results disabled" href="#">The Results</a>
                         </li>
                       </ul>
                   </div>
@@ -79,10 +79,24 @@
             </div>
 
             <main class="main decision screen">
-                <h1>The Amazing Decision Maker</h1>
-                <div class="inputs">
-                    <h3>Your Decision</h3>
-                    <p>What kind of decision you are trying to make?</p>
+                <div class="doc">
+                    <h1>The Amazing Decision Maker</h1>
+                    <p>The Decision Maker will help you make a decision by organizing what you already know. You'll need to have a little bit of info about your decision like, what are your options, what considerations influence your decision, and how important are each of these considerations.</p>
+                    <p>The Decision Maker will lead you through five steps:</p>
+                    <ol>
+                        <li><span>The Decision</span> - What are you trying to decide?</li>
+                        <li><span>The Choices</span> - What are the chioces you have before you?</li>
+                        <li><span>The Factors</span> - What factors influence your choice?</li>
+                        <li><span>Rate the Factors</span> - How important are each of the factors?</li>
+                        <li><span>Rate the Choices</span> -How does each choice rate with regard to each factor?</li>
+                    </ol>
+                    <p>Each step will guide you through the process, and you can return to any step.</p>
+                </div>
+                <div class="inputs row">
+                    <div class="doc">
+                        <h3>Your Decision</h3>
+                        <p>What kind of decision you are trying to make?</p>
+                    </div>
                     <div class="form-fields">
                         <div class="control-group">
                             <label class="control-label" for="decision">
@@ -101,7 +115,7 @@
                 <div class="row button-row">
                     <div class="col-sm-6"></div>
                     <div class="col-sm-6">
-                        <button class="btn mdb-color alignright alignright goto-choices">
+                        <button class="btn mdb-color alignright goto-choices">
                             Next: Consider the Choices
                         </button>
                     </div>
@@ -111,26 +125,31 @@
             <!-- CHOICES -->
 
             <main class="main choices screen hidden">
-                <h1>The Choices</h1>
+                <div class="doc">
+                    <h1>The Choices</h1>
+                    <p>Here you are going to identify what choices you have available. This step is easy and you probably already knew what you were trying to choose before you got here.
+                </div>
                 <div class="inputs">
-                    <h3>Your Choices</h3>
-                    <p>In your decision about <span class="madlib decision"></span>, 
-                    what are you choosing between?</p>
+                    <div class="doc">
+                        <h3>Your Choices</h3>
+                        <p>In your decision about <span class="madlib decision"></span>, 
+                        what are you choosing between?</p>
+                    </div>
                     <div class="form-fields">
                         <!-- populated from template -->
                     </div>
-                    <div class="row button-row-sm">
-                        <button class="btn btn-sm mdb-color alignleft add-choices">
-                            Add More
-                        </button>
-                    </div>
+                </div>
+                <div class="row button-row-sm">
+                    <button class="btn btn-sm mdb-color alignleft add-choices">
+                        Add More
+                    </button>
                 </div>
                 <div class="next-step">
                     <p>In the next step, we will look at the factors that influence your decision.</p>
                 </div>
                 <div class="row button-row">
                     <div class="col-sm-6">
-                        <button class="btn mdb-color lighten-2 alignright goto-decision">
+                        <button class="btn mdb-color lighten-2 alignleft goto-decision">
                             Prev: Make a Decision
                         </button>
                     </div>
@@ -145,33 +164,39 @@
             <!-- FACTORS -->
 
             <main class="main factors screen hidden">
-                <h1>The Factors</h1>
+                <div class="doc">
+                    <h1>The Factors</h1>
+                    <p>Here you will talk about the factors that influence your decision.</p>
+                    <p>This may require some careful thought. If your factors overlap, you may unintentionally bias your decision. So keep them independent and non-overlapping. You also want to have as few factors as necesssary. Ultimately, you'll have to evaluate how each choice rates with regard to each factor (so 5 choices with 10 factors will result in 50 ratings!).</p>
+                    <p>You'll get better decisions, if you...</p>
+                    <ul>
+                        <li><span>Independent</span> - Make sure each factor is independent of the others.</li>
+                        <li><span>Positive</span> - Keep them positive, so that a high score on a particular factor means it is more desireable.</li>
+                        <li><span>Minimal</span> - Keep the number of factors as small as 
+                        possible.</li>
+                    </ul>
+                </div>
                 <div class="inputs">
-                    <h3>Your Factors</h3>
-                    <p>Considering your decision about <span class="madlib decision"></span>, 
-                    what factors influence your decision?</p>
-                    <p>Pro tips. You'll get better decisions, if you...
-                        <ul>
-                            <li>Keep the number of factors as small as possible,</li>
-                            <li>Make sure each factor is independent of the others, and</li>
-                            <li>Keep them positive, so that a high score means a factor is more desireable.</li>
-                        </ul>
-                    </p>
+                    <div class="doc">
+                        <h3>Your Choices</h3>
+                        <p>Considering your decision about <span class="madlib decision"></span>, 
+                        what factors influence your decision?</p>
+                    </div>
                     <div class="form-fields">
                         <!-- populated from template -->
                     </div>
-                    <div class="row button-row-sm">
-                        <button class="btn btn-sm mdb-color alignleft add-factors">
-                            Add More
-                        </button>
-                    </div>
+                </div>
+                <div class="row button-row-sm">
+                    <button class="btn btn-sm mdb-color alignleft add-factors">
+                        Add More
+                    </button>
                 </div>
                 <div class="next-step">
                     <p>In the next step, we will rate how important each of these factors is relative to the others.</p>
                 </div>
                 <div class="row button-row">
                     <div class="col-sm-6">
-                        <button class="btn mdb-color lighten-2 alignright goto-choices">
+                        <button class="btn mdb-color lighten-2 alignleft goto-choices">
                             Prev: Consider the Choices
                         </button>
                     </div>
@@ -186,18 +211,23 @@
             <!-- RATE FACTORS -->
 
             <main class="main ratefactors screen hidden">
-                <h1>Rate The Factors</h1>
+                <div class="doc">
+                    <h1>Rate The Factors</h1>
+                    <p>Here you will tell how generally important each factor is by giving it a rating from 1 to 10 (with 10 being the highest). In your results, each of these factors will be weighed according to this rating. </p>
+                    <p>It may be easiest to pick the most important factor and start by giving it a 10. After that, scale your other factors down from that.</p>
+                </div>
                 <div class="inputs">
-                    <h3>Your Factor Ratings</h3>
-                    <p>Here you will tell how important each factor is by giving it a rating.</p>
-                    <p>Considering just the factors that influence your decision about <span class="madlib decision"></span>, how important are each of those factors?</p>
+                    <div class="doc">
+                        <h3>Rating Your Factors</h3>
+                        <p>Considering just the factors that influence your decision about <span class="madlib decision"></span>, how important are each of those factors?</p>
+                    </div>
                     <div class="form-fields">
                         <!-- populated from template -->
                     </div>
                 </div>
                 <div class="row button-row">
                     <div class="col-sm-6">
-                        <button class="btn mdb-color lighten-2 alignright goto-factors">
+                        <button class="btn mdb-color lighten-2 alignleft goto-factors">
                             Prev: Consider the Factors
                         </button>
                     </div>
@@ -212,14 +242,21 @@
             <!-- RATE CHOICES -->
 
             <main class="main ratechoices screen hidden">
-                <h1>Rate The Choices</h1>
+                <div class="doc">
+                    <h1>Rate The Choices</h1>
+                    <p>Here you will tell how each of your choices rate considering only one factor at a time. That's worth repeating: Considering <em>only one factor at a time</em>, you will rate each choice on how well it satisfied that one factor.</p>
+                    <p>You will give each choice a rating on how well it satisfied the given criteria on a 1 to 10 scale (with 10 being the highest).</p>
+                </div>
                 <div class="inputs">
-                    <h3>Your Choice Ratings</h3>
-                    <p>Here you will tell how each choice rates considering only the factor.</p>
+                    <div class="doc">
+                        <h3>Rating Your Choices</h3>
+                    </div>
                     <div class="form-fields">
+                    <!-- populated from template -->
+                    </div>
                 <div class="row button-row">
                     <div class="col-sm-6">
-                        <button class="btn mdb-color lighten-2 alignright goto-ratefactors">
+                        <button class="btn mdb-color lighten-2 alignleft goto-ratefactors">
                             Prev: Rate the Factors
                         </button>
                     </div>
@@ -235,21 +272,46 @@
 
             <main class="main results screen hidden">
                 <h1>The Results</h1>
-                <div class="text-center">
-                    <button class="btn btn-deep-orange goto-fudge">
-                        Fudge the Numbers
-                    </button>
+                <div class="inputs">
+                    <div class="doc">
+                        <p>Here you will tell how each choice rates considering only the factor.</p>
+                    </div>
+                    <div class="form-fields">
+                    <!-- populated from template -->
+                    </div>
+                <div class="row button-row">
+                    <div class="col-sm-6">
+                        <button class="btn mdb-color lighten-2 alignleft goto-ratechoices">
+                            Prev: Rate the Choices
+                        </button>
+                    </div>
+                    <div class="col-sm-6">
+                        <button class="btn mdb-color alignright goto-fudge">
+                            Fudge the Results
+                        </button>
+                    </div>
                 </div>
             </main>
 
             <!-- FUDGE -->
 
             <main class="main fudge screen hidden">
-                <h1>The Results</h1>
-                <div class="text-center">
-                    <button class="btn btn-deep-orange goto-results">
-                        Fudge the Numbers
-                    </button>
+                <h1>Fudge the Numbers</h1>
+                <div class="inputs">
+                    <div class="doc">
+                        <p>Here you will tell how each choice rates considering only the factor.</p>
+                    </div>
+                    <div class="form-fields">
+                    <!-- populated from template -->
+                    </div>
+                <div class="row button-row">
+                    <div class="col-sm-6">
+                    </div>
+                    <div class="col-sm-6">
+                        <button class="btn mdb-color alignright goto-results">
+                            Next: Get the Results
+                        </button>
+                    </div>
                 </div>
             </main>
 
