@@ -152,6 +152,10 @@ p.example {
     border-radius: .25rem;
 }
 
+button.black-text {
+    color:  black !important;
+}
+
 /*
  *
  * INPUTS

@@ -63,8 +63,8 @@ const TEMPLATES = {
 //
 class Screens {
     constructor(dm) {
-        this.screenList = ["decision", "choices", "choices-edit", 
-            "factors", "factors-edit", "rate", "results", "fudge"];
+        this.screenList = ["decision", "choices", "ratechoices", 
+            "factors", "ratefactors", "results", "fudge"];
         this.activeScreen = "decision";
         this.unlockedScreen = "";
         this.dm = dm;
@@ -118,6 +118,9 @@ class Screens {
         }.bind(this));
         $('.goto-results').click(function() {
             this.gotoScreen('results');
+        }.bind(this));
+        $('.goto-fudge').click(function() {
+            this.gotoScreen('fudge');
         }.bind(this));
 
         $('.btn.add-choices').click(function() {
