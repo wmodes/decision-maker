@@ -25,6 +25,14 @@ const TEMPLATES = {
     resultspre: "templates/result-pre.html"
 }
 
+const COMMENTS = {
+    5: "a very narrow margin",
+    10: "a narrow margin", 
+    25: "a decent margin",
+    50: "a pretty wide margin",
+    100: "a huge margin"
+}
+
 // Setup
     // Setup menu
 // The choices
@@ -64,7 +72,7 @@ const TEMPLATES = {
 class Screens {
     constructor(dm) {
         this.screenList = ["decision", "choices", "ratechoices", 
-            "factors", "ratefactors", "results", "fudge"];
+            "factors", "ratefactors", "results"];
         this.activeScreen = "decision";
         this.unlockedScreen = "";
         this.dm = dm;
@@ -119,9 +127,6 @@ class Screens {
         $('.goto-results').click(function() {
             this.gotoScreen('results');
         }.bind(this));
-        $('.goto-fudge').click(function() {
-            this.gotoScreen('fudge');
-        }.bind(this));
 
         $('.btn.add-choices').click(function() {
             this.addInputField('choices');
@@ -162,7 +167,7 @@ class Screens {
 
     // show screen
     //    valid screens: decision, choices, choices-edit, 
-    //      factors, factors-edit, rate, results, fudge
+    //      factors, factors-edit, rate, results
     makeActiveScreen(screen) {
         console.log("makeActiveScreen: " + screen);
         // turn off all screens but the one we are selecting
@@ -463,10 +468,18 @@ class Screens {
             });
         } 
         else if (template == "resultspre") {
+            var margin = Math.round(this.data.resultsSorted[0].percent - 
+                    this.data.resultsSorted[1].percent);
+            var comment = '';
+            for (const [key, value] of Object.entries(COMMENTS).reverse()) {
+                if (margin<=key) {
+                    comment = value;
+                }
+            }
             var newEl = this.globalReplacePatterns(this.templates[template], {
                 '%%top-choice%%': this.data.resultsSorted[0].text,
-                '%%margin%%': Math.round(this.data.resultsSorted[0].percent - 
-                    this.data.resultsSorted[1].percent)
+                '%%margin%%': margin,
+                '%%comment%%': comment
             });
         }
         // console.log("generated element:" + newEl);
@@ -502,7 +515,7 @@ class Screens {
                     $(element).val(this.data.decision);
                 }
                 // choices: look for matching values and populate input fields
-                if (screen == "choices" || screen == "fudge") {
+                if (screen == "choices") {
                     if (element.name.split('-')[0] == "choice") {
                         // get index from fieldname
                         var cIndex = element.name.split('-')[1];
@@ -514,7 +527,7 @@ class Screens {
                     }
                 }
                 // factors: look for matching values and populate input fields
-                if (screen == "factors" || screen == "fudge") {
+                if (screen == "factors") {
                     if (element.name.split('-')[0] == "factor") {
                         // get index from fieldname
                         var fIndex = element.name.split('-')[1];
@@ -526,7 +539,7 @@ class Screens {
                     }
                 }
                 // ratefactors: look for matching values and populate input fields
-                if (screen == "ratefactors" || screen == "fudge") {
+                if (screen == "ratefactors") {
                     if (element.name.split('-')[0] == "ratefactor") {
                         // get index from fieldname
                         var fIndex = element.name.split('-')[1];
@@ -538,7 +551,7 @@ class Screens {
                     }
                 }
                 // ratechoices: look for matching values and populate input fields
-                if (screen == "ratechoices" || screen == "fudge") {
+                if (screen == "ratechoices") {
                     var fieldBreakDown = element.name.split('-');
                     if (fieldBreakDown[0] == "ratechoice") {
                         // get index from fieldname

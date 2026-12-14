@@ -2,6 +2,15 @@
 <html>
 <head>
     <title>The Amazing Decision-Maker</title>
+    <script>
+        /* check if in iframe, if NOT, redirect to the definitive page
+            and don't wait for elements to be loaded */
+        if (self.location.host == "modes.io") {
+            if( top === self ) { // not in a frame
+                location.href = "https://modes.io/the-amazing-decision-maker/";
+            }
+        }
+    </script>
     <!-- libraries -->
     <link href="https://fonts.googleapis.com/css?family=Roboto&display=swap" rel="stylesheet">
     <!-- get Bootstrap4, jQuery, and popper.js -->
@@ -29,6 +38,7 @@
     <!-- my files -->
     <link rel="stylesheet" type="text/css" href="css/dm.css">
     <script src="js/decision-maker.js" defer></script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 </head>
 <body>
     <div class="container">
@@ -43,7 +53,7 @@
                   <div class="collapse navbar-collapse" id="navbarSupportedContent">
                       <ul class="navbar-nav">
                         <li class="identity">
-                          <a class="nav-link disabled" href="#"><strong>Decision-Maker</strong></a>
+                          <a class="nav-link disabled"><strong>Decision-Maker</strong></a>
                         </li>
                         <li class="divider">&gt;</li>
                         <li class="nav-item decision active">
@@ -51,23 +61,23 @@
                         </li>
                         <li class="divider">&gt;</li>
                         <li class="nav-item choices">
-                          <a class="nav-link goto-choices disabled" href="#">The Choices</a>
+                          <a class="nav-link goto-choices disabled">The Choices</a>
                         </li>
                         <li class="divider">&gt;</li>
                         <li class="nav-item factors">
-                          <a class="nav-link goto-factors disabled" href="#">The Factors</a>
+                          <a class="nav-link goto-factors disabled">The Factors</a>
                         </li>
                         <li class="divider">&gt;</li>
                         <li class="nav-item ratefactors">
-                          <a class="nav-link goto-ratefactors disabled" href="#">Rate Factors</a>
+                          <a class="nav-link goto-ratefactors disabled">Rate Factors</a>
                         </li>
                         <li class="divider">&gt;</li>
                         <li class="nav-item ratechoices">
-                          <a class="nav-link goto-ratechoices disabled" href="#">Rate Choices</a>
+                          <a class="nav-link goto-ratechoices disabled">Rate Choices</a>
                         </li>
                         <li class="divider">&gt;</li>
                         <li class="nav-item results">
-                          <a class="nav-link goto-results disabled" href="#">The Results</a>
+                          <a class="nav-link goto-results disabled">The Results</a>
                         </li>
                       </ul>
                   </div>
@@ -274,7 +284,7 @@
                 <h1>The Results</h1>
                 <div class="inputs">
                     <div class="doc">
-                        <p>Here you will tell how each choice rates considering only the factor.</p>
+                        Based on what you told us, we have a decision for you:
                     </div>
                     <div class="form-fields">
                     <!-- populated from template -->
@@ -286,30 +296,8 @@
                         </button>
                     </div>
                     <div class="col-sm-6">
-                        <button class="btn mdb-color alignright goto-fudge">
+                        <button class="btn mdb-color alignright goto-ratefactors">
                             Fudge the Results
-                        </button>
-                    </div>
-                </div>
-            </main>
-
-            <!-- FUDGE -->
-
-            <main class="main fudge screen hidden">
-                <h1>Fudge the Numbers</h1>
-                <div class="inputs">
-                    <div class="doc">
-                        <p>Here you will tell how each choice rates considering only the factor.</p>
-                    </div>
-                    <div class="form-fields">
-                    <!-- populated from template -->
-                    </div>
-                <div class="row button-row">
-                    <div class="col-sm-6">
-                    </div>
-                    <div class="col-sm-6">
-                        <button class="btn rgba-lime-strong black-text alignright goto-results">
-                            Next: Get the Results
                         </button>
                     </div>
                 </div>

@@ -8,6 +8,7 @@
  body {
     margin: 0;
     padding: 0;
+    font-size: 20px;
  }
 
  .container {
@@ -20,7 +21,7 @@
 
  .decision-maker {
     min-height: 90vh;
-    margin: 5vh 0 5vh 0 ;
+    margin: 10px 0 50px 0 ;
     border: solid 1px #888;
     padding: 0;
  }
@@ -32,10 +33,6 @@
 
  .hidden {
     display: none;
- }
-
-.main-image {
-    float: right;
  }
 
 p.example {
@@ -63,20 +60,34 @@ p.example {
     float: right;
 }
 
+.main-image {
+    float: right;
+    width: 285px;
+    transition: all 0.3s ease-in-out;
+}
+
 .main-image img {
     max-width: 100%;
     width: 100%;
-}
-
-.main-image {
-    width: 285px;
-    transition: all 0.3s ease-in-out;
 }
 
 .main-image.smaller {
     /* I could make this smaller, but won't for now */
     /*width: 200px;*/
     width: 255px;
+}
+
+@media only screen and (max-width: 500px) {
+   .main-image {
+        width: 100%;
+        transition: all 0.3s ease-in-out;
+    } 
+
+    .main-image.smaller {
+        /* I could make this smaller, but won't for now */
+        /*width: 200px;*/
+        width: 200px;
+    }
 }
 
 .alignright {
@@ -107,14 +118,37 @@ p.example {
  *
  */
 
+ .navbar {
+    font-size: 1rem;
+ }
+
+ .navbar .navbar-nav {
+    justify-content: space-evenly; 
+    width: 100%;
+ }
+
 .navbar-light .navbar-nav .nav-link.identity {
     color: rgba(0,0,0,.5) !important;
 }
 
+.navbar .nav-item {
+    white-space: nowrap;
+}
+
+.navbar .identity,
 .navbar .divider {
-    margin: 8px 2px 0px 2px;
     border: none;
     color: white;
+}
+
+.navbar .divider {
+    margin: 8px 2px 0px 2px;
+}
+
+@media only screen and (max-width: 990px) {
+    .navbar .divider {
+        display: none;
+    }
 }
 
 .navbar .nav-item a.disabled {
@@ -176,7 +210,8 @@ button.black-text {
  .input.long-text {
     width: 400px;
     /*resize: both;*/
- }
+    max-width: calc(100% - 38px);
+}
 
  .input.short-number {
     width: 4em;
